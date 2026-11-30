@@ -74,7 +74,7 @@ def main() -> None:
     result = {"fichas_productos": products, "whatsapp_oficial": OFFICIAL_PHONE,
               "errores": invalid}
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    if products != 564 or invalid:
+    if products != 611 or invalid:
         raise SystemExit("Verificación WhatsApp fallida: revisar fichas antes de publicar")
 
 

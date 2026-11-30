@@ -4,7 +4,7 @@ Ejecutar desde cualquier directorio: python scripts/actualizar_catalogo.py
 Las imágenes originales y los copys individuales se conservan.
 """
 from pathlib import Path
-import csv,html,json,re,unicodedata,posixpath,xml.etree.ElementTree as ET
+import csv,html,json,re,posixpath,xml.etree.ElementTree as ET
 from urllib.parse import quote,urlparse
 from PIL import Image
 
@@ -32,12 +32,10 @@ products=[p for p in json.loads((ROOT/'contenido/copys-productos.json').read_tex
 manifest=json.loads((ROOT/'relojes/manifest.json').read_text())
 byid={p['id']:p for p in products}
 clocks={p['code']:p for p in manifest['products']}
-def slug(text):
- s=unicodedata.normalize('NFKD',text).encode('ascii','ignore').decode().lower()
- return re.sub(r'[^a-z0-9]+','-',s).strip('-')
 for code,p in clocks.items():
- e=byid[code];name=e['title'].removeprefix('Reloj ').rsplit(' · ',1)[0]
- e['link']=BASE+'relojes/modelos/'+slug(name)+'-'+code.lower()+'.html'
+ e=byid[code]
+ # The published link stays stable when the display name changes.
+ if not e['link'].endswith('.html'):e['link']+='.html'
  p.update(title=e['title'],description=e['copy'],hashtags=e['hashtags'],link=e['link'])
 def rel(target,path):
  if target.startswith(BASE):target=target[len(BASE):]
@@ -167,7 +165,7 @@ page(path,'Regalos personalizados y corte láser en El Salvador','Regalos que co
 for path in [ROOT/'Catalogo_bodas_Meta.csv',ROOT/'Catalogo_bodas_Meta_v2.csv',ROOT/'Catalogo_bodas_Meta_optimizado.csv',ROOT/'Catalogo_invitaciones_Meta.csv',ROOT/'15-anos/Catalogo_15_anos_Meta.csv',ROOT/'invitaciones/Catalogo_otros_eventos_Meta.csv',ROOT/'relojes/catalogo-meta.csv']:
  with path.open(encoding='utf-8-sig') as f:rows=[row for row in csv.DictReader(f) if row['id'] not in EXCLUDED_PRODUCT_IDS]
  for row in rows:
-  entry=byid[row['id']];row['link']=entry['link']
+  entry=byid[row['id']];row['link']=entry['link'];row['title']=entry['title'].rsplit(' · ',1)[0]
   if entry.get('tip_text'):row['description']=entry['copy']+'\n\n'+entry['tip_title']+'\n'+entry['tip_text']+'\n'+entry['tip_action']+'\n\n'+entry['hashtags']
  with path.open('w',newline='',encoding='utf-8') as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
