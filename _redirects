@@ -3,6 +3,10 @@
 # Los productos retirados sin equivalencia conservan HTTP 404 (sin redirigir a artículos distintos).
 
 # Rutas exactas y migración desde WooCommerce.
+# Renos: ficha única, sin paso intermedio.
+/navidad/renos-personalizados/modelos/reno-personalizado /navidad/renos-personalizados/ 301
+/navidad/renos-personalizados/modelos/reno-personalizado/ /navidad/renos-personalizados/ 301
+/navidad/renos-personalizados/modelos/reno-personalizado/index.html /navidad/renos-personalizados/ 301
 # BEGIN fichas trasladadas: destinos canónicos comprobados
 /bodas/17 /invitaciones/baby-shower/modelos/bod-17/ 301
 /bodas/17.html /invitaciones/baby-shower/modelos/bod-17/ 301
