@@ -807,12 +807,14 @@
     "descripcion": "Fachada decorativa",
     "grupo": "M",
     "medidas": [
-      "33.7 × 38.6 cm",
-      "23.9 × 25.7 cm"
+      "33.6 × 38.5 cm",
+      "23.9 × 27.5 cm",
+      "11.5 × 12.2 cm"
     ],
     "precios_catalogo": [
+      25,
       20,
-      15
+      12
     ],
     "precio_confirmar": false,
     "revision_arte": false,
