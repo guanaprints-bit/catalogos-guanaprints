@@ -58,6 +58,11 @@ def check_search(query, expected=None, minimum=None, zero=False):
                    "resultado": "APROBADO" if valid else "REVISAR"})
 
 
+check_search("", expected=649)
+check_search("?categoria=bar-y-restaurante", expected=161)
+check_search("?categoria=esferas", expected=37)
+check_search("?categoria=renos", expected=1)
+check_search("?q=BAR-002", expected=2)
 check_search("?tipo=relojes", expected=240)
 check_search("?categoria=articulos-religiosos", expected=47)
 check_search("?categoria=religiosos", expected=3)

@@ -126,8 +126,11 @@ textmap = set((ROOT / 'sitemap.txt').read_text().splitlines())
 if sitemap != urls or textmap != urls:
     errors.append(f'Sitemaps inconsistentes: XML {len(sitemap)}, TXT {len(textmap)}, páginas {len(urls)}')
 search_markup = (ROOT / 'buscar/index.html').read_text(encoding='utf-8')
-if search_markup.count('<article class="card"') != 450:
-    errors.append('Buscador general: se esperan 450 tarjetas; Bar y restaurante se filtra en su catálogo propio')
+if search_markup.count('<article class="card"') != 12:
+    errors.append('Buscador general: se esperan 12 tarjetas iniciales')
+search_index = json.loads((ROOT / 'contenido/indice-catalogo.json').read_text(encoding='utf-8'))
+if len(search_index) != 649 or len({r['url'] for r in search_index}) != 649:
+    errors.append('Buscador general: se esperan 649 URLs únicas')
 if '/bodas/144' in search_markup or '/bodas/144' in (ROOT / 'bodas/index.html').read_text(encoding='utf-8'):
     errors.append('BOD-144 reapareció en los catálogos públicos')
 for retired in ["/bodas/144","/bodas/17","/bodas/24","/bodas/46","/bodas/172","/bodas/174","/bodas/175","/bodas/180","/bodas/69","/bodas/179","/bodas/37","/bodas/32","/bodas/192","/bodas/300","/15-anos/modelos/19","/15-anos/modelos/69","/15-anos/modelos/70","/15-anos/modelos/170","/15-anos/modelos/175","/15-anos/modelos/185","/15-anos/modelos/193","/15-anos/modelos/55"]:

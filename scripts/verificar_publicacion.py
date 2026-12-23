@@ -82,7 +82,7 @@ if invitations:
 
 search = pages["/buscar/"].get("html", "")
 if search:
-    require(pages["/buscar/"], "450 diseños" in search, "buscador general no muestra sus 450 diseños indexables")
+    require(pages["/buscar/"], "649 diseños" in search, "buscador general no muestra sus 649 diseños")
     require(pages["/buscar/"], "Otras invitaciones" in search, "buscador sin acceso a otras ocasiones")
 
 religious = pages["/religiosos/"].get("html", "")

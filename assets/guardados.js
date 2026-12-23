@@ -8,6 +8,7 @@
   function limpia(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
   function texto(box, selector) { var el = box.querySelector(selector); return limpia(el && el.textContent); }
   function urlSegura(u) { try { var x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (_) { return ''; } }
+  function clave(f) { try { var x=new URL(f.u,location.href); return x.pathname.replace(/\.html$/,'').replace(/\/+$/,''); } catch (_) { return ''; } }
   function datos(box) {
     var img = box.querySelector('.product-photo img, img');
     var enlace = box.querySelector('a.product-link, a.secondary[href$=".html"]');
@@ -22,21 +23,21 @@
     if (!Array.isArray(a)) return [];
     var vistos = new Set();
     return a.filter(function (f) {
-      if (!f || typeof f.c !== 'string' || !f.c || vistos.has(f.c) || !urlSegura(f.u) || !urlSegura(f.i)) return false;
-      vistos.add(f.c); return true;
+      if (!f || typeof f.c !== 'string' || !f.c || vistos.has(clave(f)) || !urlSegura(f.u) || !urlSegura(f.i)) return false;
+      vistos.add(clave(f)); return true;
     }).map(function (f) { return {c:f.c, t:String(f.t || ''), p:String(f.p || ''), u:urlSegura(f.u), i:urlSegura(f.i)}; });
   }
   function leeFavs() { try { memoria = valida(JSON.parse(localStorage.getItem(KEY)) || []); } catch (_) {} return memoria.slice(); }
   function guardaFavs(a) { memoria = valida(a); try { localStorage.setItem(KEY, JSON.stringify(memoria)); } catch (_) {} }
   function alternaFav(d) {
-    var a = leeFavs(), existe = a.some(function (f) { return f.c === d.c; });
-    guardaFavs(existe ? a.filter(function (f) { return f.c !== d.c; }) : a.concat([d])); refrescaFavs();
+    var a = leeFavs(), existe = a.some(function (f) { return clave(f) === clave(d); });
+    guardaFavs(existe ? a.filter(function (f) { return clave(f) !== clave(d); }) : a.concat([d])); refrescaFavs();
     document.querySelector('.fav-status').textContent = existe ? 'Diseño retirado de guardados.' : 'Diseño guardado.';
   }
   function refrescaFavs() {
     var a = leeFavs();
     document.querySelectorAll('[data-fav]').forEach(function (b) {
-      var on = a.some(function (f) { return f.c === b.dataset.fav; });
+      var on = a.some(function (f) { return clave(f) === b.dataset.favKey; });
       b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? 'Quitar de guardados ' : 'Guardar ') + b.dataset.fav);
       var icon = b.querySelector('.fav-icon'), symbol = on ? '♥' : '♡';
       if (icon.textContent !== symbol) icon.textContent = symbol;
@@ -56,7 +57,7 @@
       var li = crea('li'), img = crea('img'), info = crea('div'), link = crea('a'), quitar = crea('button', 'fav-quitar', '×');
       img.src = f.i; img.alt = ''; img.width = 64; img.height = 64;
       link.href = f.u; link.appendChild(crea('strong', '', f.t)); info.append(link, crea('br'), crea('span', '', f.c + ' · ' + f.p));
-      quitar.type = 'button'; quitar.dataset.quitar = f.c; quitar.setAttribute('aria-label', 'Quitar ' + f.c);
+      quitar.type = 'button'; quitar.dataset.quitar = clave(f); quitar.setAttribute('aria-label', 'Quitar ' + f.c);
       li.append(img, info, quitar); ul.appendChild(li);
       l.push((n + 1) + ') ' + f.c + ' · ' + f.t + ' · ' + f.p, 'Ver: ' + f.u, 'Foto: ' + f.i);
     });
@@ -77,7 +78,7 @@
       o.addEventListener('click', function (e) {
         if (e.target === o || e.target.closest('.fav-cerrar')) { cierraLista(); return; }
         var q = e.target.closest('[data-quitar]');
-        if (q) { guardaFavs(leeFavs().filter(function (f) { return f.c !== q.dataset.quitar; })); refrescaFavs(); o.querySelector('.fav-cerrar').focus(); }
+        if (q) { guardaFavs(leeFavs().filter(function (f) { return clave(f) !== q.dataset.quitar; })); refrescaFavs(); o.querySelector('.fav-cerrar').focus(); }
       });
       o.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { e.preventDefault(); cierraLista(); }
@@ -99,7 +100,7 @@
     cajas.forEach(function (caja) {
       var d = datos(caja), ficha = caja.matches('.product'); if (!d.c || !d.u) return;
       if (!caja.querySelector('[data-fav]')) {
-        var f = crea('button', ficha ? 'secondary fav-ficha' : 'fav'); f.type = 'button'; f.dataset.fav = d.c;
+        var f = crea('button', ficha ? 'secondary fav-ficha' : 'fav'); f.type = 'button'; f.dataset.fav = d.c; f.dataset.favKey=clave(d);
         f.innerHTML = '<span class="fav-icon" aria-hidden="true">♡</span>' + (ficha ? '<span class="fav-txt"> Guardar este diseño</span>' : '');
         (ficha ? caja.querySelector('.actions') || caja : caja).appendChild(f);
         f.addEventListener('click', function () { alternaFav(d); });
