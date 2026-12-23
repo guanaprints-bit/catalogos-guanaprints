@@ -3,7 +3,7 @@
 Ejecutar después de actualizar_catalogo.py. No modifica Cloudflare.
 """
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, quote
 import csv
 import html
 import json
@@ -161,14 +161,25 @@ def optimize_pages():
         for name, value, attr in [('og:title', title, 'property'), ('og:description', desc, 'property'), ('og:url', url, 'property'), ('og:type', 'website', 'property'), ('og:locale', 'es_SV', 'property'), ('og:site_name', 'Guanaprints', 'property'), ('twitter:card', 'summary_large_image', 'name'), ('twitter:title', title, 'name'), ('twitter:description', desc, 'name')]:
             if not re.search(r'<meta\b[^>]*(?:name|property)="' + re.escape(name) + '"', s):
                 additions += '<meta ' + attr + '="' + name + '" content="' + E(value, quote=True) + '">'
+        # Usar la imagen de la ficha (Product), no una imagen genérica en la vista previa social.
+        product = next((d for d in schemas if d.get('@type') == 'Product'), {})
+        product_image = product.get('image')
+        if isinstance(product_image, list):
+            product_image = next((v for v in product_image if isinstance(v, str)), None)
+        if not isinstance(product_image, str) or not product_image.startswith(BASE + '/'):
+            product_image = None
         im = re.search(r'<meta property="og:image" content="([^"]+)"', s)
-        photo = html.unescape(im[1]) if im else BASE + '/relojes/el-salvador/imagenes/esv-034.webp'
-        if not im:
-            additions += '<meta property="og:image" content="' + photo + '">'
-        if 'name="twitter:image"' not in s:
-            additions += '<meta name="twitter:image" content="' + photo + '">'
+        photo = product_image or (html.unescape(im[1]) if im else BASE + '/relojes/el-salvador/imagenes/esv-034.webp')
+        for name, attr in [('og:image', 'property'), ('twitter:image', 'name')]:
+            tag = '<meta ' + attr + '="' + name + '" content="' + E(photo, quote=True) + '">'
+            pattern = r'<meta\b[^>]*' + attr + r'="' + re.escape(name) + r'"[^>]*>'
+            if re.search(pattern, s):
+                if product_image:
+                    s = re.sub(pattern, lambda _: tag, s)
+            else:
+                additions += tag
         if 'property="og:image:alt"' not in s:
-            additions += '<meta property="og:image:alt" content="' + E(title, quote=True) + '">'
+            additions += '<meta property="og:image:alt" content="' + E(product.get('name', title), quote=True) + '">'
         s = s.replace('</head>', additions + '</head>')
         # Información comercial accesible desde todas las fichas.
         s = re.sub(r'<div data-gp-business-info="true">.*?</div>', '', s, flags=re.S)
@@ -183,6 +194,25 @@ def optimize_pages():
         s = re.sub(r'\$1\.50 USD por pieza<strong>Precio publicado: \$1\.50 USD por pieza\.</strong>', '$1.50 USD por pieza. ', s)
         s = re.sub(r'(?:BOD-|INV15-)\d+<strong>Código para cotizar: ((?:BOD-|INV15-)\d+)</strong>', r'\1', s)
         s = re.sub(r'data-code="((?:BOD-|INV15-)\d+)Código para cotizar: (?:BOD-|INV15-)\d+"', r'data-code="\1"', s)
+        # El enlace estático de invitaciones debe funcionar también sin JavaScript.
+        # Respetar las cotizaciones específicas de modelos que no publican precio en la ficha.
+        product_code = str(product.get('sku', ''))
+        visible_price = re.search(r'<p class="price">([^<]+)</p>', s)
+        if (re.fullmatch(r'(?:BOD|INV15)-\d+', product_code) and visible_price
+                and product.get('name') and product_image):
+            message = '\n'.join([
+                'Hola, Guanaprints.', 'Quiero solicitar esta invitación:', '',
+                'Producto: ' + product['name'], 'Modelo: ' + product_code,
+                'Precio: ' + html.unescape(visible_price[1]).strip(),
+                'Enlace: ' + url, 'Fotografía: ' + product_image, '',
+                'DATOS DEL EVENTO', '', 'Cantidad de invitaciones:', 'Nombres del evento:',
+                'Fecha y lugar del evento:', 'Colores y acabados:', 'Detalles adicionales:',
+                'Municipio de entrega:', 'Fecha en que lo necesito:', '',
+                '¿Me confirman las condiciones del pedido?'
+            ])
+            s = re.sub(
+                r'(<a\b[^>]*\bclass="[^"]*\bwa-producto\b[^"]*"[^>]*\bhref="https://wa\.me/50372892625\?text=)[^"]+(")',
+                lambda m: m[1] + quote(message, safe='') + m[2], s)
         # Una imagen de producto sin carga diferida es la imagen principal.
         def img(m):
             tag = m[0]

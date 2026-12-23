@@ -15,22 +15,32 @@
     const imagen = caja.querySelector('.product-photo img, img');
     const enlace = caja.querySelector('a.product-link, a.secondary[href$=".html"]');
     const codigoVisible = texto(caja.querySelector('.code')).replace(/^Modelo\s*:?\s*/i, '');
+    const boton = caja.querySelector(CONFIG.boton);
+    const esFicha = caja.matches('.product');
+    const canonical = esFicha ? document.querySelector('link[rel="canonical"]')?.href : '';
+    const pagina = (esFicha ? urlSegura(canonical || location.href.split('#')[0]) : urlSegura(enlace?.href)) || urlSegura(location.href.split('#')[0]);
+    const categoria = caja.dataset.category || '';
+    const modelo = codigoVisible || boton?.dataset.code || '';
     // Algunas colecciones nuevas indican el modelo en la descripción y no usan .code.
     const descripcion = texto(caja.querySelector('.card-content p, p'));
     const codigoDescripcion = descripcion.match(/\b(?:BOD|INV15)-\d{1,4}\b/i)?.[0] || '';
     return {
       nombre:texto(caja.querySelector('h1, h2, h3')) || 'Producto Guanaprints',
-      modelo:codigoVisible || codigoDescripcion.toUpperCase() || 'Por confirmar',
-      precio:texto(caja.querySelector('.price')) || 'Por cotizar',
-      pagina:(caja.matches('.product') ? urlSegura(location.href.split('#')[0]) : urlSegura(enlace?.href)) || urlSegura(location.href.split('#')[0]),
+      modelo:modelo || codigoDescripcion.toUpperCase() || 'Por confirmar',
+      precio:texto(caja.querySelector('.price')),
+      pagina,
+      esInvitacion: /^(?:BOD|INV15)-\d+$/i.test(modelo || codigoDescripcion) ||
+        /^(?:bodas|15-anos|baby-shower|primera-comunion|cumpleanos|aniversarios)$/.test(categoria) ||
+        /\/(?:bodas|15-anos|invitaciones)\//.test(new URL(pagina).pathname),
       foto:urlSegura(imagen?.currentSrc || imagen?.src || imagen?.getAttribute('data-src'))
     };
   }
   function crearMensaje(datos) {
     return ['Hola, Guanaprints.', 'Quiero solicitar este producto:', '',
-      'Producto: ' + datos.nombre, 'Modelo: ' + datos.modelo, 'Precio: ' + datos.precio,
+      'Producto: ' + datos.nombre, 'Modelo: ' + datos.modelo,
+      'Precio: ' + (datos.precio || 'Consultar precio en la ficha o por WhatsApp'),
       'Enlace: ' + datos.pagina, 'Fotografía: ' + (datos.foto || 'No disponible'), '',
-      'DATOS DE PERSONALIZACIÓN', '', ...( /invitaci[oó]n/i.test(datos.nombre) ? ['Cantidad de invitaciones:', 'Nombres del evento:', 'Fecha y lugar del evento:'] : ['Nombre o texto:', 'Dedicatoria:', '¿Para quién es?:'] ),
+      'DATOS DE PERSONALIZACIÓN', '', ...(datos.esInvitacion || /invitaci[oó]n/i.test(datos.nombre) ? ['Cantidad de invitaciones:', 'Nombres del evento:', 'Fecha y lugar del evento:', 'Colores y acabados:'] : ['Nombre o texto:', 'Dedicatoria:', '¿Para quién es?:']),
       'Detalles adicionales:', 'Municipio de entrega:', 'Fecha en que lo necesito:', '',
       '¿Me confirman las condiciones del pedido?'].join('\n');
   }
@@ -53,6 +63,13 @@
     const datos = obtenerDatos(caja);
     const href = 'https://wa.me/' + CONFIG.telefono + '?text=' + encodeURIComponent(crearMensaje(datos));
     obtenerBotones(caja).forEach(boton => {
+      // Las cotizaciones específicas (p. ej. religiosos y celebraciones reclasificadas)
+      // incluyen datos y opciones que no deben ser sustituidos por una plantilla.
+      if (!datos.precio && !boton.classList.contains('wa-producto') &&
+          enlaceWhatsApp(boton) && new URL(boton.href).searchParams.get('text')) {
+        boton.target = '_blank'; boton.rel = 'noopener noreferrer';
+        return;
+      }
       if (boton.getAttribute('href') !== href) boton.setAttribute('href', href);
       boton.target = '_blank'; boton.rel = 'noopener noreferrer'; boton.classList.add('wa-producto');
       // No volver a escribir el contenido: el observador detecta esos cambios.
