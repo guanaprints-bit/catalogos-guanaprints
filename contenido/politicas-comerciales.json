@@ -1,0 +1,114 @@
+{
+  "version": "2026-12-23",
+  "estado": "borrador_no_publicar",
+  "nota": "Registro de las condiciones observadas en la rama de revisión. No activa tarifas nuevas ni sustituye cotizaciones; valores no confirmados requieren aprobación del propietario.",
+  "categorias": {
+    "relojes": {
+      "precio_unitario": 20,
+      "moneda": "USD",
+      "tipo_precio": "base",
+      "diametro_cm": 29,
+      "envio": {
+        "tipo": "gratis_nacional",
+        "estado": "vigente_en_paginas",
+        "cantidad_multiple": "pendiente_confirmacion"
+      },
+      "plazo": {
+        "dias_habiles": 6,
+        "desde": "aprobacion_arte",
+        "incluye_entrega": true,
+        "cantidad_multiple": "pendiente_confirmacion"
+      },
+      "escala": {
+        "estado": "propuesta_no_aprobada",
+        "rangos": [
+          {
+            "min": 1,
+            "max": 2,
+            "precio": 20
+          },
+          {
+            "min": 3,
+            "max": 5,
+            "precio": 18
+          },
+          {
+            "min": 6,
+            "max": 9,
+            "precio": 16
+          },
+          {
+            "min": 10,
+            "max": null,
+            "precio": 15
+          }
+        ]
+      },
+      "fuentes": [
+        "relojes/index.html",
+        "relojes-con-foto/index.html",
+        "pedidos-y-envios/index.html"
+      ]
+    },
+    "invitaciones": {
+      "precio_unitario": 1.5,
+      "moneda": "USD",
+      "tipo_precio": "por_pieza_observado",
+      "estado": "pendiente_confirmacion",
+      "envio": {
+        "tipo": null,
+        "estado": "contradiccion",
+        "fuentes": [
+          "bodas/01.html",
+          "15-anos/modelos/01.html",
+          "pedidos-y-envios/index.html",
+          "preguntas-frecuentes/index.html"
+        ]
+      },
+      "plazo": {
+        "bodas": 8,
+        "desde": "aprobacion_arte",
+        "otros": null,
+        "estado": "pendiente_confirmacion"
+      }
+    },
+    "esferas": {
+      "precio_unitario": 3,
+      "moneda": "USD",
+      "tipo_precio": "por_pieza_observado",
+      "envio": null,
+      "plazo": null,
+      "fuente": "navidad/esferas/modelos/copos-con-nombre/index.html"
+    },
+    "renos": {
+      "precio_unitario": 3,
+      "moneda": "USD",
+      "tipo_precio": "por_pieza_observado",
+      "envio": null,
+      "plazo": null,
+      "fuente": "navidad/renos-personalizados/index.html"
+    },
+    "bar-y-restaurante": {
+      "precio_unitario": null,
+      "tipo_precio": "cotizar",
+      "envio": null,
+      "plazo": null
+    },
+    "articulos-religiosos": {
+      "precio_unitario": null,
+      "tipo_precio": "por_modelo_y_medida",
+      "envio": null,
+      "plazo": null,
+      "ejemplo_observado": {
+        "modelo": "G3D",
+        "precios": [
+          8,
+          14,
+          20
+        ],
+        "moneda": "USD"
+      },
+      "fuente": "religiosos/modelos/virgen-de-guadalupe-g3d/index.html"
+    }
+  }
+}
