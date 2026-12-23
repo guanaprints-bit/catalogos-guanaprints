@@ -257,3 +257,6 @@ runpy.run_path(str(ROOT / 'scripts/generar_redirecciones_fichas.py'), run_name='
 runpy.run_path(str(ROOT / 'scripts/generar_indice_busqueda.py'), run_name='__main__')
 
 runpy.run_path(str(ROOT / 'scripts/unificar_navegacion.py'), run_name='__main__')
+
+# Medición propia, sin etiquetas externas hasta aprobación.
+runpy.run_path(str(ROOT / 'scripts/instalar_medicion.py'), run_name='__main__')

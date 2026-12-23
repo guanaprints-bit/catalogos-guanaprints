@@ -122,11 +122,5 @@
     }).observe(document.body, {childList:true, subtree:true});
     window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) refrescaFavs(); });
   }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a.wa-producto'); if (!a) return;
-    var code = a.dataset.code || 'lista', name = a.dataset.name || '';
-    try { if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', {item_id:code, item_name:name}); } catch (_) {}
-    try { if (typeof window.fbq === 'function') window.fbq('track', 'Contact', {content_ids:code === 'lista' ? leeFavs().map(function (f) { return f.c; }) : [code], content_name:name}); } catch (_) {}
-  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
 })();
