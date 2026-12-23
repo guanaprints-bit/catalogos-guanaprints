@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {normalize,select,PAGE_SIZE}=require('../assets/catalogo-paginado.js');
+const items=Array.from({length:161},(_,i)=>({group:i%2?'D':'C',code:'bar-'+String(i+1).padStart(3,'0'),text:normalize('Diseño '+(i+1)+' '+(i===160?'Camiseta Pílsener':'Destapador'))}));
+assert.equal(select(items,'','',PAGE_SIZE).visible.length,12);
+assert.equal(select(items,'','',24).visible.length,24);
+assert.equal(select(items,'','',200).total,161);
+assert.equal(select(items,'BAR-161','',12).visible[0],items[160]);
+assert.equal(select(items,'Pilsener','',12).total,1);
+assert.equal(select(items,'BAR-161','D',12).total,0);
+assert.equal(select(items,'no-existe','',12).total,0);
+assert.equal(select(items,'','D',12).total,80);
+console.log('8 pruebas de paginación, filtro y códigos aprobadas');

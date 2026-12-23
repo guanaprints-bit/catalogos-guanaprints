@@ -23,4 +23,8 @@ for page in PAGES:
         if 'class="gp-mobile-menu"' not in s: raise SystemExit('Revisar encabezado: '+page)
         if '/assets/navegacion-movil.css' not in s:
             s=s.replace('</head>','<link rel="stylesheet" href="/assets/navegacion-movil.css?v=20261223"></head>')
+    # La regla móvil compartida debe conservar la última posición.
+    mobile=re.findall(r'<link\b[^>]*href="[^"]*catalogo-mobile\.css[^"]*"[^>]*>',s)
+    for tag in mobile: s=s.replace(tag,'')
+    s=s.replace('</head>',(mobile[0] if mobile else '<link rel="stylesheet" href="/assets/catalogo-mobile.css">')+'</head>')
     path.write_text(s,encoding='utf-8')

@@ -1,0 +1,3 @@
+.gp-paginado>article[hidden],.gp-catalogo-mas[hidden]{display:none!important}
+.gp-catalogo-mas{display:flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;margin:24px auto;padding:10px 20px;border:2px solid currentColor;border-radius:999px;background:#faf7f2;color:var(--ink,#1d1140);font:inherit;font-weight:700;cursor:pointer}
+.gp-catalogo-mas:focus-visible{outline:3px solid #c4553a;outline-offset:3px}

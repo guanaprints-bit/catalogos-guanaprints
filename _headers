@@ -13,3 +13,8 @@
 
 /assets/medicion.js
   Cache-Control: no-cache, must-revalidate
+
+/assets/catalogo-paginado.js
+  Cache-Control: no-cache, must-revalidate
+/assets/catalogo-paginado.css
+  Cache-Control: no-cache, must-revalidate
