@@ -263,3 +263,6 @@ runpy.run_path(str(ROOT / 'scripts/instalar_medicion.py'), run_name='__main__')
 
 # Evitar que el sitemap de texto omita las rutas incorporadas al XML.
 runpy.run_path(str(ROOT / 'scripts/sincronizar_sitemap_texto.py'), run_name='__main__')
+
+# Reaplicar la identidad y navegación de las categorías después de regenerar.
+runpy.run_path(str(ROOT / 'scripts/unificar_identidad_visual.py'), run_name='__main__')

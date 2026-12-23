@@ -1,0 +1,70 @@
+/* Identidad visual Guanaprints. Se carga antes de catalogo-mobile.css. */
+body.gp-visual {
+  --paper:#faf7f2; --ink:#1d1b19; --muted:#625c56; --line:#e9e3da;
+  --accent:#c4553a; --gp-primary:#a6402a; --gp-wa:#146c43;
+  --pink:#f3ddd5; --lime:#e8eee4; --sky:#f3e9dc; --sun:#f2e4c8;
+  background:var(--paper); color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  font-size:17px; line-height:1.6;
+}
+.gp-visual h1,.gp-visual main h2,.gp-visual main h3{
+  font-family:Fraunces,Georgia,serif; line-height:1.2; letter-spacing:-.025em;
+}
+.gp-visual header{background:#fff;border-bottom:1px solid var(--line)}
+.gp-visual header .brand,.gp-visual header .logo{font-family:Inter,system-ui,sans-serif;font-weight:800;color:var(--ink)}
+.gp-visual header .brand span,.gp-visual header .logo b{color:var(--accent)}
+.gp-visual header nav a{color:var(--ink);font-weight:600;text-decoration:none}
+.gp-visual .gp-custom-message{background:#f3e9dc;color:var(--ink);border:1px solid #d9cfc3;border-radius:20px;box-shadow:none}
+.gp-visual .gp-custom-message p{font-family:Fraunces,Georgia,serif;color:var(--ink);font-weight:700}
+.gp-visual .gp-custom-message strong{background:transparent;color:var(--gp-primary);transform:none;animation:none;text-decoration:none}
+.gp-visual .grid .card,.gp-visual .categories .card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 18px #1d1b1909;min-width:0;overflow:hidden}
+.gp-visual .grid .card img,.gp-visual .categories .card img{object-fit:contain;background:white;border:0;max-width:100%}
+.gp-visual .grid .card h2,.gp-visual .categories .card h2,.gp-visual .grid .card h3{font-family:Inter,system-ui,sans-serif;font-size:1.2rem;line-height:1.35;overflow-wrap:anywhere}
+.gp-visual .grid .card a:not(.cta):not(.button):not(.wa-producto){color:var(--ink)}
+.gp-visual .grid .card p,.gp-visual .grid .card .summary-copy{font-size:1rem;line-height:1.55;color:var(--muted)}
+.gp-visual .grid .card .code{font-size:.85rem}
+.gp-visual a:focus-visible,.gp-visual button:focus-visible,.gp-visual input:focus-visible,.gp-visual select:focus-visible,.gp-visual summary:focus-visible{outline:3px solid var(--gp-primary);outline-offset:3px}
+.gp-visual input:not([type=checkbox]):not([type=radio]),.gp-visual select{min-height:48px;border:1px solid #c8beb2;border-radius:12px;color:var(--ink);background:white}
+.gp-visual .gp-catalogo-mas{border:1px solid #c8beb2;background:#fff;color:var(--ink);border-radius:999px}
+.gp-visual a.cta[href*="wa.me"],.gp-visual a.button[href*="wa.me"],.gp-visual a.btn[href*="wa.me"],.gp-visual .gp-invitation-advice a[href*="wa.me"],.gp-visual a.wa[href*="wa.me"]{
+  background:var(--gp-wa);color:white;border:1px solid var(--gp-wa);border-radius:999px;
+  box-shadow:none;min-height:48px;display:inline-flex;align-items:center;justify-content:center;
+  text-align:center;font-weight:700;text-decoration:none;white-space:normal;padding:10px 18px;
+}
+.gp-visual a.cta[href*="wa.me"]:hover,.gp-visual a.button[href*="wa.me"]:hover,.gp-visual a.btn[href*="wa.me"]:hover{background:#0e5434;border-color:#0e5434}
+.gp-visual a.floating-whatsapp,.gp-visual a.floating,.gp-visual a.wa{position:fixed;z-index:9999;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px;max-width:calc(100vw - 24px);border:2px solid white!important;box-shadow:0 6px 18px #0003!important;animation:none}
+.gp-visual-legacy header nav a{min-height:48px}
+.gp-visual-legacy main{padding-bottom:95px}
+.gp-visual-legacy .intro>img{border:1px solid var(--line);border-radius:20px;object-fit:contain}
+.gp-visual-legacy main h1{font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.15}
+.gp-visual-legacy .card>div{padding:18px}
+.gp-visual-legacy .card h2 a{text-decoration:none}
+.gp-visual-legacy .card>a>img{aspect-ratio:1;object-fit:contain}
+.gp-visual-legacy .tools{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:24px 0 12px;gap:12px;min-width:0}
+.gp-visual-legacy .tools label{min-width:0;flex:1}
+.gp-visual-legacy .tools input,.gp-visual-legacy .tools select{width:100%;margin:6px 0 0}
+.gp-visual-legacy .reno-photos a{border:1px solid var(--line);background:white}
+.gp-visual-legacy .reno-photos img{object-fit:contain}
+.gp-visual-legacy footer{background:#fff;color:var(--ink);border-top:1px solid var(--line)}
+.gp-visual-home .hero-card{background:#f3e9dc;border:1px solid #d9cfc3;box-shadow:none}
+.gp-visual-home .hero-card h1{font-size:clamp(2.3rem,7vw,5.2rem)}
+.gp-visual-home .hero-card h1 mark{color:var(--gp-primary);background:transparent;display:inline;animation:none;transform:none}
+.gp-visual-home .hero-card .pill{background:white;border:1px solid var(--line);color:var(--muted)}
+.gp-visual-home .btn{background:var(--gp-primary);color:white;border:1px solid var(--gp-primary);box-shadow:none}
+.gp-visual-home .hero-actions .btn:last-child,.gp-visual-home .follow-social__links .btn{background:white;color:var(--ink);border:1px solid #c8beb2;box-shadow:none}
+.gp-visual-home .catalog-links__grid a,.gp-visual-home .cards .card,.gp-visual-home .steps .step{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 18px #1d1b1909}
+.gp-visual-home .catalog-links__grid a:hover{box-shadow:0 6px 20px #1d1b1915}
+.gp-visual-home .catalog-links__grid a .catalog-links__label{background:#fff!important;color:var(--ink)}
+.gp-visual-home .catalog-links__grid img,.gp-visual-home .catalog-links__grid a[href="/religiosos/"] img,.gp-visual-home .card img{object-fit:contain;border-color:var(--line)}
+.gp-visual-home .category-photo{border-top:1px solid var(--line)}
+.gp-visual-home section.cta{background:#f3e9dc}
+.gp-visual-home .mobile-menu summary{border:1px solid #c8beb2}
+@media(max-width:767px){
+  body.gp-visual{font-size:16px}
+  .gp-visual .grid .card h2,.gp-visual .categories .card h2,.gp-visual .grid .card h3{font-size:1.25rem}
+  .gp-visual .grid .card img,.gp-visual .categories .card img{max-height:none;height:auto}
+  .gp-visual-legacy .tools{padding:14px}
+  .gp-visual-home .hero-card h1{font-size:clamp(2.1rem,8vw,3.5rem)}
+  .gp-visual-home .catalog-links__grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.gp-visual .card,.gp-visual .btn{transition:none!important;transform:none!important}}
