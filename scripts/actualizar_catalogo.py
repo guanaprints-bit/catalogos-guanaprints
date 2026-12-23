@@ -255,3 +255,5 @@ runpy.run_path(str(ROOT / 'scripts/generar_redirecciones_fichas.py'), run_name='
 
 # Integrar el índice general; rechaza fuentes incompletas antes de publicar.
 runpy.run_path(str(ROOT / 'scripts/generar_indice_busqueda.py'), run_name='__main__')
+
+runpy.run_path(str(ROOT / 'scripts/unificar_navegacion.py'), run_name='__main__')
