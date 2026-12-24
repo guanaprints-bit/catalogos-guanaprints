@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlparse, unquote
 ROOT = Path(__file__).resolve().parents[1]
 bad = re.compile(r'\bgratis\b|\bgratuit[oa]s?\b', re.I)
-explicit = re.compile(r'env[ií]os? (?:con costo adicional|adicional|tiene costo adicional)|env[ií]os? a todo El Salvador con costo adicional|precios no incluyen envío|precios de todos los productos excluyen el envío|más envío', re.I)
+explicit = re.compile(r'\$2\.50\s+de envío|env[ií]os?[^<.\n]{0,100}\$2\.50|envío nacional:\s*\$2\.50', re.I)
 routes = {urlparse(s.strip()).path for s in (ROOT / 'sitemap.txt').read_text().splitlines() if s.strip()}
 routes.add('/buscar/')
 issues = []
@@ -22,8 +22,8 @@ for route in sorted(routes):
     if not body or not explicit.search(body.group()):
         issues.append(f'{route}: falta aviso visible de envío adicional')
 policy = json.loads((ROOT/'contenido/politicas-comerciales.json').read_text())
-assert policy['envio_general']['tipo'] == 'costo_adicional'
-assert all(c['envio']['tipo'] == 'costo_adicional' for c in policy['categorias'].values())
+assert policy['envio_general']['tipo'] == 'costo_adicional' and policy['envio_general']['tarifa'] == 2.5
+assert all(c['envio']['tipo'] == 'costo_adicional' and c['envio']['tarifa'] == 2.5 for c in policy['categorias'].values())
 if issues:
     raise SystemExit('\n'.join(issues))
-print(f'{len(routes)} páginas activas con política de envío adicional y sin promesas de gratuidad.')
+print(f'{len(routes)} páginas activas con tarifa de envío de $2.50 y sin promesas de gratuidad.')

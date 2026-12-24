@@ -39,6 +39,7 @@
     return ['Hola, Guanaprints.', 'Quiero solicitar este producto:', '',
       'Producto: ' + datos.nombre, 'Modelo: ' + datos.modelo,
       'Precio: ' + (datos.precio || 'Consultar precio en la ficha o por WhatsApp'),
+      'Envío nacional: $2.50',
       'Enlace: ' + datos.pagina, 'Fotografía: ' + (datos.foto || 'No disponible'), '',
       'DATOS DE PERSONALIZACIÓN', '', ...(datos.esInvitacion || /invitaci[oó]n/i.test(datos.nombre) ? ['Cantidad de invitaciones:', 'Nombres del evento:', 'Fecha y lugar del evento:', 'Colores y acabados:'] : ['Nombre o texto:', 'Dedicatoria:', '¿Para quién es?:']),
       'Detalles adicionales:', 'Municipio de entrega:', 'Fecha en que lo necesito:', '',

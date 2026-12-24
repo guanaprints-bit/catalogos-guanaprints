@@ -48,7 +48,7 @@
    if(r.sku&&skuCounts.get(r.sku)>1)title.append(element('p','summary-copy',categoryLabels.get(r.category)||r.category));link.append(img,title);
    const content=element('div','card-content');if(r.desc)content.append(element('p','summary-copy',r.desc));
    const detail=element('a','secondary','Ver diseño');detail.href=r.url;
-   const wa=element('a','button','Cotizar por WhatsApp');wa.href='https://wa.me/50372892625?text='+encodeURIComponent('Hola Guanaprints, quiero consultar '+r.name+(r.sku?' ('+r.sku+')':'')+'. Diseño: https://guanaprints.com'+r.url);wa.target='_blank';wa.rel='noopener noreferrer';content.append(detail,wa);a.append(link,content);return a;
+   const wa=element('a','button','Cotizar por WhatsApp');wa.href='https://wa.me/50372892625?text='+encodeURIComponent('Hola Guanaprints, quiero consultar '+r.name+(r.sku?' ('+r.sku+')':'')+'. Diseño: https://guanaprints.com'+r.url+'\nEnvío nacional: $2.50');wa.target='_blank';wa.rel='noopener noreferrer';content.append(detail,wa);a.append(link,content);return a;
  }
  // Filtros rápidos por intención; complementan el selector de categoría existente.
  const pageCategory=box.dataset.catalogScope||((location.pathname.replace(/\/+$/,'')==='/bodas')?'bodas':(location.pathname.replace(/\/+$/,'')==='/15-anos')?'15-anos':'');

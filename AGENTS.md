@@ -91,4 +91,4 @@
 - No eliminar `www` de los DNS: su tráfico se redirige a la raíz mediante Cloudflare.
 
 ## Condición comercial autorizada — 24 de diciembre de 2026
-- Todos los productos se venden más envío, en cantidades individuales y múltiples. Nunca prometer envío gratis ni indicar una tarifa sin cotizar. Confirmar el costo de entrega por WhatsApp; conservar precios base, plazos y SKU.
+- Todos los productos se venden más envío nacional de $2.50. No incluirlo en el precio base ni prometer envío gratis. Confirmar los detalles de entrega por WhatsApp; conservar precios base, plazos y SKU.

@@ -61,7 +61,7 @@
       li.append(img, info, quitar); ul.appendChild(li);
       l.push((n + 1) + ') ' + f.c + ' · ' + f.t + ' · ' + f.p, 'Ver: ' + f.u, 'Foto: ' + f.i);
     });
-    cta.href = wa(l.concat(campos()));
+    cta.href = wa(l.concat(['Envío nacional: $2.50'], campos()));
   }
   function cierraLista() {
     var o = document.querySelector('.fav-overlay'); if (!o || o.hidden) return;

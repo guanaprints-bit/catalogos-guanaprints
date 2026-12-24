@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
   "estado": "borrador_no_publicar",
-  "nota": "Envío adicional autorizado para todos los productos el 24 de diciembre de 2026. Los importes de envío no están fijados; consultar por WhatsApp. Los precios y escalas no confirmados siguen sujetos a aprobación.",
+  "nota": "Tarifa nacional de envío de $2.50 confirmada por el propietario el 24 de diciembre de 2026. Es adicional al precio de todos los productos. Se conservan los precios y plazos; las escalas no confirmadas siguen sujetas a aprobación.",
   "categorias": {
     "relojes": {
       "precio_unitario": 20,
@@ -11,8 +11,9 @@
       "envio": {
         "tipo": "costo_adicional",
         "estado": "autorizado_no_publicado",
-        "tarifa": null,
-        "confirmacion": "WhatsApp"
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
       },
       "plazo": {
         "dias_habiles": 6,
@@ -59,8 +60,9 @@
       "envio": {
         "tipo": "costo_adicional",
         "estado": "autorizado_no_publicado",
-        "tarifa": null,
-        "confirmacion": "WhatsApp"
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
       },
       "plazo": {
         "bodas": 8,
@@ -76,8 +78,9 @@
       "envio": {
         "tipo": "costo_adicional",
         "estado": "autorizado_no_publicado",
-        "tarifa": null,
-        "confirmacion": "WhatsApp"
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
       },
       "plazo": null,
       "fuente": "navidad/esferas/modelos/copos-con-nombre/index.html"
@@ -89,8 +92,9 @@
       "envio": {
         "tipo": "costo_adicional",
         "estado": "autorizado_no_publicado",
-        "tarifa": null,
-        "confirmacion": "WhatsApp"
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
       },
       "plazo": null,
       "fuente": "navidad/renos-personalizados/index.html"
@@ -101,8 +105,9 @@
       "envio": {
         "tipo": "costo_adicional",
         "estado": "autorizado_no_publicado",
-        "tarifa": null,
-        "confirmacion": "WhatsApp"
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
       },
       "plazo": null
     },
@@ -112,8 +117,9 @@
       "envio": {
         "tipo": "costo_adicional",
         "estado": "autorizado_no_publicado",
-        "tarifa": null,
-        "confirmacion": "WhatsApp"
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
       },
       "plazo": null,
       "ejemplo_observado": {
@@ -138,8 +144,9 @@
     "tipo": "costo_adicional",
     "alcance": "todos_los_productos",
     "cobertura": "El Salvador",
-    "tarifa": null,
+    "tarifa": 2.5,
     "confirmacion": "WhatsApp",
-    "estado": "autorizado_no_publicado"
+    "estado": "autorizado_no_publicado",
+    "moneda": "USD"
   }
 }
