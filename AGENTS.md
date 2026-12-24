@@ -89,3 +89,6 @@
 - El favicon raíz funciona también para las fichas que no declaran un icono propio.
 - El generador `scripts/actualizar_catalogo.py` debe conservar las etiquetas al crear nuevas fichas.
 - No eliminar `www` de los DNS: su tráfico se redirige a la raíz mediante Cloudflare.
+
+## Condición comercial autorizada — 24 de diciembre de 2026
+- Todos los productos se venden más envío, en cantidades individuales y múltiples. Nunca prometer envío gratis ni indicar una tarifa sin cotizar. Confirmar el costo de entrega por WhatsApp; conservar precios base, plazos y SKU.

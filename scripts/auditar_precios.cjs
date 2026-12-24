@@ -21,8 +21,8 @@ if (require.main === module) {
   if(!file){missing.push(url);continue}
   rows.push(auditSample(url,fs.readFileSync(file,'utf8'),item.category));
  }
- const summary={total:index.length,leidas:rows.length,sinArchivo:missing,precioSchemaSinCoincidencia:rows.filter(r=>r.priceMissing),promesaGratisInvitaciones:rows.filter(r=>invitations.has(r.category)&&r.claims),detalle:rows};
+ const summary={total:index.length,leidas:rows.length,sinArchivo:missing,precioSchemaSinCoincidencia:rows.filter(r=>r.priceMissing),promesaGratisProductos:rows.filter(r=>r.claims),detalle:rows};
  console.log(JSON.stringify(summary,null,2));
- if(missing.length)process.exitCode=1;
+ if(missing.length||rows.some(r=>r.claims))process.exitCode=1;
 }
 module.exports={auditSample};

@@ -1,7 +1,7 @@
 {
   "version": "2026-12-24",
   "estado": "borrador_no_publicar",
-  "nota": "Registro de las condiciones observadas en la rama de revisión. No activa tarifas nuevas ni sustituye cotizaciones; valores no confirmados requieren aprobación del propietario.",
+  "nota": "Envío adicional autorizado para todos los productos el 24 de diciembre de 2026. Los importes de envío no están fijados; consultar por WhatsApp. Los precios y escalas no confirmados siguen sujetos a aprobación.",
   "categorias": {
     "relojes": {
       "precio_unitario": 20,
@@ -9,9 +9,10 @@
       "tipo_precio": "base",
       "diametro_cm": 29,
       "envio": {
-        "tipo": "gratis_nacional",
-        "estado": "vigente_en_paginas",
-        "cantidad_multiple": "pendiente_confirmacion"
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": null,
+        "confirmacion": "WhatsApp"
       },
       "plazo": {
         "dias_habiles": 6,
@@ -56,14 +57,10 @@
       "tipo_precio": "por_pieza_observado",
       "estado": "pendiente_confirmacion",
       "envio": {
-        "tipo": null,
-        "estado": "contradiccion",
-        "fuentes": [
-          "bodas/01.html",
-          "15-anos/modelos/01.html",
-          "pedidos-y-envios/index.html",
-          "preguntas-frecuentes/index.html"
-        ]
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": null,
+        "confirmacion": "WhatsApp"
       },
       "plazo": {
         "bodas": 8,
@@ -76,7 +73,12 @@
       "precio_unitario": 3,
       "moneda": "USD",
       "tipo_precio": "por_pieza_observado",
-      "envio": null,
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": null,
+        "confirmacion": "WhatsApp"
+      },
       "plazo": null,
       "fuente": "navidad/esferas/modelos/copos-con-nombre/index.html"
     },
@@ -84,20 +86,35 @@
       "precio_unitario": 3,
       "moneda": "USD",
       "tipo_precio": "por_pieza_observado",
-      "envio": null,
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": null,
+        "confirmacion": "WhatsApp"
+      },
       "plazo": null,
       "fuente": "navidad/renos-personalizados/index.html"
     },
     "bar-y-restaurante": {
       "precio_unitario": null,
       "tipo_precio": "cotizar",
-      "envio": null,
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": null,
+        "confirmacion": "WhatsApp"
+      },
       "plazo": null
     },
     "articulos-religiosos": {
       "precio_unitario": null,
       "tipo_precio": "por_modelo_y_medida",
-      "envio": null,
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": null,
+        "confirmacion": "WhatsApp"
+      },
       "plazo": null,
       "ejemplo_observado": {
         "modelo": "G3D",
@@ -116,5 +133,13 @@
     "alcance": "productos dañados al recibirlos o con defecto de fabricación",
     "procedimiento": "Revisar cada caso y acordar la solución con el cliente",
     "canal": "WhatsApp"
+  },
+  "envio_general": {
+    "tipo": "costo_adicional",
+    "alcance": "todos_los_productos",
+    "cobertura": "El Salvador",
+    "tarifa": null,
+    "confirmacion": "WhatsApp",
+    "estado": "autorizado_no_publicado"
   }
 }
