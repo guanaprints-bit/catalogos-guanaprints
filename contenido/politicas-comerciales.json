@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23",
+  "version": "2026-12-24",
   "estado": "borrador_no_publicar",
   "nota": "Registro de las condiciones observadas en la rama de revisión. No activa tarifas nuevas ni sustituye cotizaciones; valores no confirmados requieren aprobación del propietario.",
   "categorias": {
@@ -110,5 +110,11 @@
       },
       "fuente": "religiosos/modelos/virgen-de-guadalupe-g3d/index.html"
     }
+  },
+  "atencion_posventa": {
+    "estado": "autorizada_para_revision_no_publicada",
+    "alcance": "productos dañados al recibirlos o con defecto de fabricación",
+    "procedimiento": "Revisar cada caso y acordar la solución con el cliente",
+    "canal": "WhatsApp"
   }
 }
