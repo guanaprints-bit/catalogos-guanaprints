@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {transform}=require('./mejorar_seo_bar.cjs');
+const url='https://guanaprints.com/bar-y-restaurante/modelos/camiseta-regia-emblema-amarillo-bar-001/';
+const img='https://guanaprints.com/assets/bar-y-restaurante/modelos/camiseta-regia-emblema-amarillo-bar-001.webp';
+const src='<head><title>Camisa | Guanaprints</title><meta name="description" content="Camiseta estampada"><meta property="og:title" content="Camisa | Guanaprints"><meta property="og:description" content="Camiseta estampada"><meta property="og:image" content="'+img+'"><link rel="canonical" href="'+url+'"><script type="application/ld+json">'+JSON.stringify({'@type':'Product',url,name:'Camisa',image:img})+'</script></head><body><h1>Camisa</h1><p>Camiseta estampada</p><img src="'+img+'"><a href="https://wa.me/50372892625">Cotizar</a></body>';
+const item={url,name:'Camiseta Regia emblema amarillo'};
+const out=transform(src,item);
+assert.ok(out.includes('<title>Camiseta Regia emblema amarillo | Guanaprints</title>'));
+assert.ok(out.includes('<h1>Camiseta Regia emblema amarillo</h1>'));
+assert.ok(out.includes('name="twitter:image" content="'+img+'"'));
+assert.ok(out.includes('<link rel="canonical" href="'+url+'">'));
+assert.ok(out.includes('<p>Camiseta estampada</p><img src="'+img+'"><a href="https://wa.me/50372892625">Cotizar</a>'));
+assert.equal(transform(out,item),out);
+assert.throws(()=>transform(src,{...item,url:url.replace('001','002')}));
+console.log('7 comprobaciones de SEO específico aprobadas');

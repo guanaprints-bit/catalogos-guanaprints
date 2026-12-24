@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Regalos personalizados e invitaciones en El Salvador | Guanaprints</title><meta name="description" content="Regalos que conectan con lo que amas: relojes de 29 cm, invitaciones para bodas y quince años, y adornos navideños de MDF. Santa Ana. Envío gratis nacional en relojes."><link rel="canonical" href="https://guanaprints.com/">
-<meta name="p:domain_verify" content="4459d05f36ed96c08c0e6447a9ec23af"><meta property="og:type" content="website"><meta property="og:locale" content="es_SV"><meta property="og:title" content="Regalos personalizados e invitaciones en El Salvador"><meta property="og:description" content="Regalos que conectan con lo que amas: relojes de 29 cm, invitaciones para bodas y quince años, y adornos navideños de MDF. Santa Ana. Envío gratis nacional en relojes."><meta property="og:url" content="https://guanaprints.com/"><meta property="og:image" content="https://guanaprints.com/assets/portada/regalos.webp"><meta property="og:image:alt" content="Reloj de pared con una vista panorámica del Lago de Coatepeque"><meta property="og:site_name" content="Guanaprints"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Regalos personalizados e invitaciones en El Salvador | Guanaprints"><meta name="twitter:image" content="https://guanaprints.com/assets/portada/regalos.webp"><meta name="google-site-verification" content="wBo-JQszuI1huwOrFrhJ-RZWMH4cTw--sT9o-FhQ0bQ"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Regalos personalizados e invitaciones en El Salvador | Guanaprints</title><meta name="description" content="Regalos que conectan con lo que amas: relojes de 29 cm, invitaciones para bodas y quince años, y adornos navideños de MDF. Santa Ana. Envío de $2.50 a todo El Salvador."><link rel="canonical" href="https://guanaprints.com/">
+<meta name="p:domain_verify" content="4459d05f36ed96c08c0e6447a9ec23af"><meta property="og:type" content="website"><meta property="og:locale" content="es_SV"><meta property="og:title" content="Regalos personalizados e invitaciones en El Salvador"><meta property="og:description" content="Regalos que conectan con lo que amas: relojes de 29 cm, invitaciones para bodas y quince años, y adornos navideños de MDF. Santa Ana. Envío de $2.50 a todo El Salvador."><meta property="og:url" content="https://guanaprints.com/"><meta property="og:image" content="https://guanaprints.com/assets/portada/regalos.webp"><meta property="og:image:alt" content="Reloj de pared con una vista panorámica del Lago de Coatepeque"><meta property="og:site_name" content="Guanaprints"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Regalos personalizados e invitaciones en El Salvador | Guanaprints"><meta name="twitter:image" content="https://guanaprints.com/assets/portada/regalos.webp"><meta name="google-site-verification" content="wBo-JQszuI1huwOrFrhJ-RZWMH4cTw--sT9o-FhQ0bQ"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1d1140;--pink:#ff4f8b;--lime:#c8f542;--sky:#6ee7f0;--sun:#ffc83d;--paper:#fff7ee}
@@ -80,7 +80,23 @@ footer .wrap{grid-template-columns:2fr 1fr 1fr}
 .follow-social__links .btn:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366}
 [id]{scroll-margin-top:120px}
-@media(max-width:760px){.hero .wrap,.cards,.steps,footer .wrap{grid-template-columns:minmax(0,1fr)}header nav{display:none}}
+.mobile-menu{display:none}
+@media(max-width:767px){
+.hero .wrap,.cards,.steps,footer .wrap{grid-template-columns:minmax(0,1fr)}
+header nav{display:none}
+header .wrap{width:calc(100% - 24px);gap:6px;flex-wrap:nowrap;padding-block:8px}
+header .logo{font-size:clamp(1rem,5.3vw,1.3rem);white-space:nowrap}
+header .wrap>.btn,.mobile-menu summary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 10px;font-size:1rem;line-height:1.2;white-space:nowrap}
+.mobile-menu{display:block}
+.mobile-menu summary{cursor:pointer;border:2px solid var(--ink);border-radius:999px;background:white;font-weight:800;list-style:none}
+.mobile-menu summary::-webkit-details-marker{display:none}
+.mobile-menu summary::after{content:" ▾";margin-left:4px}
+.mobile-menu[open] summary::after{content:" ▴"}
+.mobile-menu-links{position:absolute;top:100%;left:0;right:0;max-height:70vh;overflow:auto;background:var(--paper);border-bottom:2px solid var(--ink);padding:8px 12px;box-shadow:0 6px 10px #1d114033}
+.mobile-menu-links a{display:flex;align-items:center;min-height:48px;padding:8px 12px;border-bottom:1px solid #1d114033;text-decoration:none;font-weight:600}
+.mobile-menu-links a:last-child{border-bottom:0}
+header a:focus-visible,.mobile-menu summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+}
 @media(prefers-reduced-motion:reduce){.visual::before,.visual img{transition:none}.visual:is(:hover,:focus-visible,:active)::before,.visual:is(:hover,:focus-visible,:active) img,.btn:hover{transform:none}}
 
 .catalog-links{padding:24px 0 16px}
@@ -108,16 +124,16 @@ footer .wrap{grid-template-columns:2fr 1fr 1fr}
 @media(max-width:767px){.catalog-links__grid{grid-template-columns:minmax(0,1fr)}.catalog-links__grid a{font-size:1.25rem}}
 </style>
 <style>@keyframes gp-custom-arrive{from{transform:translateY(7px) rotate(3deg) scale(.94);opacity:.65}65%{transform:translateY(-3px) rotate(-5deg) scale(1.03)}to{transform:rotate(-3deg);opacity:1}}@media(prefers-reduced-motion:reduce){}</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["LocalBusiness","Store"],"@id":"https://guanaprints.com/#negocio","name":"Guanaprints","url":"https://guanaprints.com/","telephone":"+50372892625","description":"Guanaprints es una tienda de regalos personalizados en Santa Ana, El Salvador. Ofrece relojes de pared personalizados en MDF de 29 cm, invitaciones de boda y quince años, y corte y grabado láser en MDF.","image":"https://guanaprints.com/assets/portada/regalos.webp","address":{"@type":"PostalAddress","addressLocality":"Santa Ana","addressRegion":"Santa Ana","addressCountry":"SV","streetAddress":"Calle Don Bosco y 10a Av. Norte"},"areaServed":{"@type":"Country","name":"El Salvador"},"sameAs":["https://www.facebook.com/guanaprints/","https://www.instagram.com/guanaprints/","https://www.google.com/maps/place/Guanaprints/data=!4m2!3m1!1s0x8f62e9ad8083adb3:0x861630521d098cf9"],"contactPoint":{"@type":"ContactPoint","telephone":"+50372892625","contactType":"ventas","availableLanguage":"es","areaServed":"SV","url":"https://wa.me/50372892625","email":"guanaprints@gmail.com"},"email":"guanaprints@gmail.com","hasOfferCatalog":{"@type":"OfferCatalog","name":"Catálogo de regalos personalizados Guanaprints","itemListElement":[{"@type":"OfferCatalog","name":"Relojes personalizados de pared de 29 cm","url":"https://guanaprints.com/relojes/"},{"@type":"OfferCatalog","name":"Invitaciones de boda","url":"https://guanaprints.com/bodas/"},{"@type":"OfferCatalog","name":"Invitaciones de quince años","url":"https://guanaprints.com/15-anos/"},{"@type":"OfferCatalog","name":"Invitaciones para otras celebraciones","url":"https://guanaprints.com/invitaciones/"},{"@type":"OfferCatalog","name":"Productos personalizados para bares y restaurantes","url":"https://guanaprints.com/bar-y-restaurante/"},{"@type":"OfferCatalog","name":"Religiosos","url":"https://guanaprints.com/religiosos/"},{"@type":"OfferCatalog","name":"Navidad y esferas de MDF","url":"https://guanaprints.com/navidad/"}]},"keywords":"tienda de regalos personalizados, regalos personalizados en Santa Ana, relojes de pared personalizados, invitaciones de boda, invitaciones de quince años, productos personalizados para bares y restaurantes, artículos religiosos de MDF, decoración religiosa, cruces de MDF, corte láser","slogan":"Regalos personalizados hechos en El Salvador","hasMap":"https://www.google.com/maps/place/Guanaprints/data=!4m2!3m1!1s0x8f62e9ad8083adb3:0x861630521d098cf9"},{"@type":"WebSite","@id":"https://guanaprints.com/#sitio","url":"https://guanaprints.com/","name":"Guanaprints","inLanguage":"es-SV","publisher":{"@id":"https://guanaprints.com/#negocio"}}]}</script>
-<link rel="stylesheet" href="/assets/catalogo-mobile.css">
+
 <style>
 .hero-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:20px 0; }
-.hero-actions .btn { min-height:44px; text-align:center; }
+.hero-actions .btn { min-height:48px; text-align:center; }
 .hero-actions .btn:last-child { background:#fff; color:var(--ink); }
 #categorias { scroll-margin-top:5rem; }
 </style>
-</head>
-<body>
-<header><div class="wrap"><a class="logo" href="/">Guanaprints<b>.</b></a><nav aria-label="Principal"><a href="/buscar/">Buscar</a><a href="/relojes/">Relojes</a><a href="/invitaciones/">Invitaciones</a><a href="/bar-y-restaurante/">Bar y restaurante</a><a href="/religiosos/">Religiosos</a><a href="/navidad/">Navidad</a></nav><a class="btn" href="https://wa.me/50372892625?text=Hola%20Guanaprints%2C%20quiero%20informaci%C3%B3n.">WhatsApp</a></div></header>
+<script defer src="/assets/medicion.js?v=20261223"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/assets/identidad-visual.css?v=20261223-1"><link rel="stylesheet" href="/assets/catalogo-mobile.css"></head>
+<body class="gp-visual gp-visual-home">
+<header><div class="wrap"><a class="logo" href="/">Guanaprints<b>.</b></a><nav aria-label="Principal"><a href="/buscar/">Buscar</a><a href="/relojes/">Relojes</a><a href="/invitaciones/">Invitaciones</a><a href="/bar-y-restaurante/">Bar y restaurante</a><a href="/religiosos/">Religiosos</a><a href="/navidad/">Navidad</a></nav><details class="mobile-menu"><summary>Menú</summary><div class="mobile-menu-links" role="navigation" aria-label="Navegación móvil"><a href="/" aria-current="page">Inicio</a><a href="/buscar/">Buscar diseños</a><a href="/relojes/">Relojes</a><a href="/relojes-con-foto/">Relojes con foto</a><a href="/relojes-con-logo/">Relojes con logo</a><a href="/bodas/">Bodas</a><a href="/15-anos/">15 años</a><a href="/invitaciones/">Otras invitaciones</a><a href="/bar-y-restaurante/">Bar y restaurante</a><a href="/religiosos/">Religiosos</a><a href="/navidad/">Navidad</a><a href="/navidad/esferas/">Esferas</a><a href="/navidad/renos-personalizados/">Renos</a><a href="https://wa.me/50372892625">WhatsApp</a></div></details><a class="btn" href="https://wa.me/50372892625?text=Hola%20Guanaprints%2C%20quiero%20informaci%C3%B3n.">WhatsApp</a></div></header>
 <main>
 <section class="hero" aria-labelledby="gp-hero-title">
   <div class="wrap"><div class="hero-card">
@@ -125,7 +141,7 @@ footer .wrap{grid-template-columns:2fr 1fr 1fr}
     <h1 id="gp-hero-title">Tu idea, personalizada <mark>hasta el último detalle</mark></h1>
     <p>Creamos contigo regalos e invitaciones con tu sello. Cuéntanos qué imaginas o elige un diseño del catálogo. Trabajamos contigo la foto, la frase, los colores y el estilo hasta que la pieza se sienta tuya.</p>
     <div class="hero-actions"><a class="btn" href="https://wa.me/50372892625?text=Hola%2C%20Guanaprints.%20Tengo%20una%20idea%20y%20me%20gustar%C3%ADa%20crear%20un%20dise%C3%B1o%20personalizado.%0AProducto%20u%20ocasi%C3%B3n%3A%20%0AMi%20idea%3A%20">Cuéntanos tu idea</a><a class="btn" href="/buscar/" aria-label="Buscar diseños en el catálogo"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg> Buscar diseños</a></div>
-    <p>Revisa tu diseño antes de producirlo. <strong>Envío gratis a todo El Salvador en relojes personalizados.</strong></p>
+    <p>Revisa tu diseño antes de producirlo. <strong>Envío de $2.50 a todo El Salvador.</strong></p>
   </div></div>
 </section>
 <section id="categorias" class="catalog-links wrap" aria-labelledby="catalog-links-title">
@@ -150,7 +166,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 <div class="strip">Relojes · Invitaciones · Camisetas · Tazas · Llaveros</div>
 <section><div class="wrap"><h2>Regalos, Merch y Promocionales</h2><div class="cards">
-<article class="card" id="regalos"><div><h3>Regalos</h3><p>Relojes personalizados de 29 cm en MDF por $20. Personaliza el tuyo con una foto o dedicatoria. Envío gratis a todo El Salvador.</p><a href="/relojes/">Ver diseños de relojes</a></div><div class="category-photo"><img src="/assets/portada/regalos.webp" alt="Relojes personalizados, piezas de madera y detalles de regalo" width="1400" height="1400" loading="lazy"></div></article>
+<article class="card" id="regalos"><div><h3>Regalos</h3><p>Relojes personalizados de 29 cm en MDF por $20. Personaliza el tuyo con una foto o dedicatoria. Envío de $2.50 a todo El Salvador.</p><a href="/relojes/">Ver diseños de relojes</a><p><a href="/relojes-con-foto/">Personaliza tu reloj con foto</a> · <a href="/relojes-con-logo/">Relojes con logo para empresas</a></p></div><div class="category-photo"><img src="/assets/portada/regalos.webp" alt="Relojes personalizados, piezas de madera y detalles de regalo" width="1400" height="1400" loading="lazy"></div></article>
 <article class="card" id="merch"><div><h3>Merch</h3><p>Camisetas, tazas, llaveros y prendas personalizadas con tu diseño, equipo o marca.</p><a href="https://wa.me/50372892625?text=Hola%20Guanaprints%2C%20quiero%20informaci%C3%B3n.">Consultar por WhatsApp</a></div><div class="category-photo"><img src="/assets/portada/merch.webp" alt="Camisetas personalizadas de Guanaprints" width="1400" height="1400" loading="lazy"></div></article>
 <article class="card" id="promocionales"><div><h3>Promocionales</h3><p>Termos, tazas, bolsas, libretas y artículos personalizados para tu marca o evento.</p><a href="https://wa.me/50372892625?text=Hola%20Guanaprints%2C%20quiero%20informaci%C3%B3n.">Cotizar por WhatsApp</a></div><div class="category-photo"><img src="/assets/portada/promocionales-final-2.jpg" alt="Taza, termo, bolsa y cuaderno promocionales personalizados" width="1000" height="1000" loading="lazy"></div></article>
 </div></div></section>
@@ -168,6 +184,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <footer><div class="wrap"><div><strong>Guanaprints.</strong><p>Calle Don Bosco y 10a Av. Norte, Santa Ana, El Salvador. Atendemos en el local de Imprenta Francia.</p></div><div><strong>Contacto</strong><p><a href="https://wa.me/50372892625?text=Hola%20Guanaprints%2C%20quiero%20informaci%C3%B3n.">WhatsApp +503 7289-2625</a></p></div><div><strong>Explora</strong><p><a href="/nosotros/">Sobre Guanaprints</a></p><p><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></p><a href="/pedidos-y-envios/">Pedidos y envíos</a></div>
 </div></footer>
 <a class="btn wa floating-whatsapp" href="https://wa.me/50372892625?text=Hola%20Guanaprints%2C%20quiero%20informaci%C3%B3n." aria-label="Pide tu diseño aquí por WhatsApp"><span>Pide tu diseño aquí</span></a>
-<script defer src="/assets/wa-producto.js?v=diseno"></script>
+<script defer src="/assets/wa-producto.js?v=20261223-medicion"></script>
 </body>
 </html>

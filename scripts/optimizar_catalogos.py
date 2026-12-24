@@ -107,10 +107,33 @@ def aligerar_metadatos_buscador():
         page.write_text(updated, encoding="utf-8")
     return len(markup.encode("utf-8")) - len(updated.encode("utf-8"))
 
+def paginar_categorias():
+    """Conserva tarjetas en HTML y activa paginación progresiva."""
+    css='<link rel="stylesheet" href="/assets/catalogo-paginado.css?v=20261223">'
+    js='<script defer src="/assets/catalogo-paginado.js?v=20261223"></script>'
+    for name in ("bar-y-restaurante/index.html","religiosos/index.html","navidad/esferas/index.html"):
+        path=ROOT/name
+        s=path.read_text(encoding="utf-8")
+        s=re.sub(r'<script\b[^>]*src="/assets/(?:bar-y-restaurante|religiosos)/filtro\.js"[^>]*></script>','',s)
+        if name.startswith("navidad"):
+            s=re.sub(r"<script>const search=document\.querySelector\('#search'\)[\s\S]*?</script>",'',s)
+        if "/assets/catalogo-paginado.js" not in s:
+            s=s.replace('</head>',css+js+'</head>')
+        mobile=re.findall(r'<link\b[^>]*href="[^"]*catalogo-mobile\.css[^"]*"[^>]*>',s)
+        for tag in mobile: s=s.replace(tag,'')
+        s=s.replace('</head>',(mobile[0] if mobile else '<link rel="stylesheet" href="/assets/catalogo-mobile.css">')+'</head>')
+        path.write_text(s,encoding="utf-8")
+    for name in ("bodas/index.html","15-anos/index.html"):
+        path=ROOT/name
+        s=path.read_text(encoding="utf-8")
+        s=IMAGE.sub(lambda m:m[0].replace('loading="lazy"','loading="eager" fetchpriority="high"'),s,count=1)
+        path.write_text(s,encoding="utf-8")
+
 def main():
     mapping, n, original, optimized = miniaturas()
     pages, references = actualizar_catalogos(mapping)
     metadata_saved = aligerar_metadatos_buscador()
+    paginar_categorias()
     report = {"imagenes_originales": n, "miniaturas_webp": len(mapping),
               "referencias_de_catalogo": references, "paginas": pages,
               "bytes_jsonld_buscador_ahorrados": metadata_saved,

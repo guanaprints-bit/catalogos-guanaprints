@@ -82,7 +82,7 @@ if invitations:
 
 search = pages["/buscar/"].get("html", "")
 if search:
-    require(pages["/buscar/"], "450 diseños" in search, "buscador general no muestra sus 450 diseños indexables")
+    require(pages["/buscar/"], "649 diseños" in search, "buscador general no muestra sus 649 diseños")
     require(pages["/buscar/"], "Otras invitaciones" in search, "buscador sin acceso a otras ocasiones")
 
 religious = pages["/religiosos/"].get("html", "")
@@ -168,8 +168,8 @@ if knowledge_text:
         religious_item = next((item for item in knowledge.get("productos", []) if item.get("id") == "articulos-religiosos"), None)
         require(pages["/guanaprints-kb.json"], bool(religious_item and religious_item.get("disenos") == 47 and religious_item.get("url") == "https://guanaprints.com/religiosos/"),
                 "la base de conocimiento no refleja los artículos religiosos")
-        require(pages["/guanaprints-kb.json"], "únicamente" in knowledge.get("negocio", {}).get("envio", ""),
-                "la base de conocimiento no limita el envío gratis a relojes")
+        require(pages["/guanaprints-kb.json"], "todos los productos" in knowledge.get("negocio", {}).get("envio", "").lower() and "excluyen el envío" in knowledge.get("negocio", {}).get("envio", "").lower() and "$2.50" in knowledge.get("negocio", {}).get("envio", ""),
+                "la base de conocimiento no confirma la tarifa de envío de $2.50 para todos los productos")
     except json.JSONDecodeError:
         problems.append("/guanaprints-kb.json: JSON público no válido")
 

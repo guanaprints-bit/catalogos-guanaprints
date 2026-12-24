@@ -6,6 +6,7 @@
  const input=box.querySelector('input[type="search"]'),select=box.querySelector('select');
  const list=document.querySelector('[data-product-list]'),feedback=document.querySelector('[data-search-feedback]');
  const more=document.querySelector('[data-load-more]'),empty=document.querySelector('[data-search-empty]');
+ if(!input||!list||!feedback||!more)return;
 
  // Burbuja de ayuda cuando la búsqueda no tiene resultados.
  const emptyContainer=empty||document.createElement('div');
@@ -33,7 +34,7 @@
  const pageCategory=box.dataset.catalogScope||((location.pathname.replace(/\/+$/,'')==='/bodas')?'bodas':(location.pathname.replace(/\/+$/,'')==='/15-anos')?'15-anos':'');
  const shortcuts=pageCategory
   ? [['Todos','']]
-  : [['Todos',''],['Relojes','relojes'],['Bodas','bodas'],['15 años','15-anos'],['Música','musica'],['Deportes','deportes'],['El Salvador','el-salvador']];
+  : [['Todos',''],['Relojes','relojes'],['Bodas','bodas'],['15 años','15-anos'],['Música','musica'],['Deportes','deportes'],['El Salvador','el-salvador'],['Artículos religiosos','articulos-religiosos']].filter(([,value])=>!value||value==='relojes'||[...(select?.options||[])].some(option=>option.value===value));
  const quick=document.createElement('div');
  quick.className='gp-quick-filters';
  quick.setAttribute('role','group');
@@ -52,8 +53,8 @@
  quick.addEventListener('click',event=>{
   const button=event.target.closest('button[data-quick]');if(!button)return;
   quickValue=button.dataset.quick;
-  if(select)select.value=['bodas','15-anos','musica','deportes','el-salvador'].includes(quickValue)?quickValue:'';
-  input.value='';limit=pageSize;syncQuick();render();saveSearch();
+  if(select)select.value=[...select.options].some(option=>option.value===quickValue)?quickValue:'';
+  clearTopic();input.value='';limit=pageSize;syncQuick();render();saveSearch();
  });
  // El catálogo utiliza categorías explícitas: únicamente bodas y 15 años no son relojes.
  const CLOCK_CATEGORIES=new Set(['barberia','colegios','deportes','el-salvador','musica','para-tu-bar','peliculas','religiosos','universidades']);
@@ -64,9 +65,10 @@
   'baby-shower':'baby shower bienvenida bebé nacimiento',
   'primera-comunion':'primera comunión eucaristía religiosa',
   'cumpleanos':'cumpleaños cumple infantil',
-  'aniversarios':'aniversario celebración de pareja'
+  'aniversarios':'aniversario celebración de pareja',
+  'articulos-religiosos':'religioso religiosa iglesia fe oración devoción mdf decoración'
  };
- // Indexar los textos una sola vez: las 403 tarjetas no se vuelven a normalizar
+ // Indexar los textos una sola vez: las tarjetas no se vuelven a normalizar
  // en cada pulsación de teclado en teléfonos de recursos limitados.
  const searchIndex=new Map(items.map(item=>{
   const haystack=normalize(item.dataset.search+' '+(SEARCH_ALIASES[item.dataset.category]||''));
@@ -98,12 +100,14 @@
   if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
   if(select&&select.value)url.searchParams.set('categoria',select.value);else url.searchParams.delete('categoria');
   if(quickValue==='relojes')url.searchParams.set('tipo','relojes');else url.searchParams.delete('tipo');
+  if(topic)url.searchParams.set('tema',topic);else url.searchParams.delete('tema');
   url.hash='';
   history.replaceState(null,'',url.pathname+url.search);
  }
  input.addEventListener('input',()=>{limit=pageSize;render();saveSearch();});
- if(select)select.addEventListener('change',()=>{quickValue=select.value;syncQuick();limit=pageSize;render();saveSearch();});
- box.querySelector('[data-clear-search]')?.addEventListener('click',()=>{input.value='';if(select)select.value='';quickValue='';syncQuick();limit=pageSize;render();saveSearch();input.focus();});
+ function clearTopic(){topic='';document.querySelectorAll('[data-clock-topic][aria-current]').forEach(link=>link.removeAttribute('aria-current'));}
+ if(select)select.addEventListener('change',()=>{clearTopic();quickValue=select.value;syncQuick();limit=pageSize;render();saveSearch();});
+ box.querySelector('[data-clear-search]')?.addEventListener('click',()=>{clearTopic();input.value='';if(select)select.value='';quickValue='';syncQuick();limit=pageSize;render();saveSearch();input.focus();});
  more.addEventListener('click',()=>{limit+=pageSize;render();});
  const params=new URLSearchParams(location.search);const requestedTopic=params.get('tema');const topicLink=[...document.querySelectorAll('[data-clock-topic]')].find(link=>link.dataset.clockTopic===requestedTopic);let topic=topicLink?.dataset.clockTopic||'';if(topicLink)topicLink.setAttribute('aria-current','true');input.value=params.get('q')||'';
  if(select&&[...select.options].some(o=>o.value===params.get('categoria')))select.value=params.get('categoria');quickValue=pageCategory?'':(params.get('tipo')==='relojes'?'relojes':(select?.value||''));syncQuick();

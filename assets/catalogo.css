@@ -131,3 +131,7 @@ h1,h2,h3,.brand{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-he
 a.floating-whatsapp.gp-wa-static{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;z-index:2147483000!important;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 20px;background:#168b52!important;color:#fff!important;border:2px solid #fff!important;border-radius:999px;text-decoration:none!important;font:700 15px/1.3 Inter,Arial,sans-serif;box-shadow:0 8px 26px #0004}
 a.floating-whatsapp.gp-wa-static:hover{background:#106d40!important}
 @media(max-width:767px){a.floating-whatsapp.gp-wa-static{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 24px)}}
+
+/* Buscador general: acciones accesibles, sin exponer precios en las tarjetas. */
+.gp-search [data-product-list] .card .price{display:none!important}
+.gp-search [data-product-list] .card .button,.gp-search [data-product-list] .card .secondary{display:inline-flex;align-items:center;min-height:48px}

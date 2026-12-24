@@ -30,7 +30,7 @@ GUIDES = [
 <h2>¿Foto o tema favorito?</h2><table><thead><tr><th>Opción</th><th>Cuándo elegirla</th><th>Qué enviar</th></tr></thead><tbody><tr><td>Reloj con fotografía</td><td>Un recuerdo familiar, de pareja o de una celebración.</td><td>Foto original y texto exacto de la dedicatoria, si deseas una.</td></tr><tr><td>Reloj temático</td><td>Un regalo inspirado en música, deportes, películas o un lugar.</td><td>Código o enlace del diseño y nombre o texto que deseas consultar.</td></tr></tbody></table>
 <h2>Cómo preparar tu fotografía</h2><p>Envía el archivo original cuando lo tengas. Evita capturas de pantalla y fotos descargadas de una vista previa pequeña. Indica qué personas deben aparecer y si hay algún detalle que quieras conservar. La composición debe considerar los números y la perforación central del mecanismo para que no caigan sobre los rostros.</p>
 <h2>Qué escribir en la dedicatoria</h2><p>Una frase breve deja más espacio para la imagen. Revisa nombres, tildes y fechas antes de aprobar el diseño. Puedes pedir el reloj sin dedicatoria; cuéntanos qué prefieres para revisar la composición.</p>
-<h2>Diseños para empezar a elegir</h2><p>Explora los <a href="/relojes/musica/">relojes de música</a>, <a href="/relojes/deportes/">de deportes</a> y <a href="/relojes/el-salvador/">de El Salvador</a>. El catálogo reúne 240 relojes personalizados en MDF de 29 cm, desde $20, con envío gratis a todo El Salvador. El precio final y las posibilidades de personalización se confirman según el diseño.</p>
+<h2>Diseños para empezar a elegir</h2><p>Explora los <a href="/relojes/musica/">relojes de música</a>, <a href="/relojes/deportes/">de deportes</a> y <a href="/relojes/el-salvador/">de El Salvador</a>. El catálogo reúne 240 relojes personalizados en MDF de 29 cm, desde $20, con envío de $2.50 a todo El Salvador. El precio final y las posibilidades de personalización se confirman según el diseño.</p>
 <h2>Cómo coordinar el pedido</h2><p>Envía el modelo o tu idea, la foto si corresponde, el texto, tu municipio y la fecha en que lo necesitas. Revisamos contigo los detalles y confirmamos precio y entrega antes de producir. Consulta también <a href="/como-personalizar/">cómo preparar la personalización</a>.</p>''',
      'relojes/el-salvador/imagenes/esv-034.webp', 'Diseño de reloj de la Catedral de Santa Ana del catálogo Guanaprints'),
     ('elegir-invitaciones-boda-quince-anos', 'Cómo elegir invitaciones de boda o quince años',
@@ -41,7 +41,7 @@ GUIDES = [
 <h2>Datos que conviene reunir antes de cotizar</h2><ul><li>Código o enlace del modelo y cantidad de piezas.</li><li>Nombres escritos exactamente como deben aparecer.</li><li>Fecha, hora y lugar de ceremonia y recepción, según corresponda.</li><li>Texto adicional y colores que deseas consultar.</li><li>Municipio de entrega y fecha en que necesitas recibirlas.</li></ul>
 <h2>Cómo calcular la cantidad</h2><p>Revisa tu lista de invitados y define qué familias o parejas recibirán una misma invitación. La cantidad de personas y la cantidad de invitaciones pueden ser distintas. Añade las piezas adicionales que tú decidas y confirma la cantidad total antes de producir.</p>
 <h2>Antes de aprobar</h2><p>Comprueba ortografía, nombres, fechas, horarios y direcciones con otra persona de confianza. Las invitaciones de boda tienen un plazo de 8 días hábiles desde la aprobación del arte. El precio final y las condiciones se confirman por WhatsApp según el modelo y la cantidad. No asumas una fecha de entrega sin confirmarla.</p>
-<p>Compara el <a href="/bodas/">catálogo de invitaciones de boda</a> o el <a href="/15-anos/">catálogo de quince años</a>. Ofrecemos envío gratis a todo El Salvador; coordinamos los detalles al confirmar el pedido.</p>''',
+<p>Compara el <a href="/bodas/">catálogo de invitaciones de boda</a> o el <a href="/15-anos/">catálogo de quince años</a>. Ofrecemos envío de $2.50 a todo El Salvador; coordinamos los detalles al confirmar el pedido.</p>''',
      'bodas/imagenes/03.jpg', 'Invitación de boda del catálogo Guanaprints'),
     ('cotizar-corte-grabado-laser-mdf', 'Qué enviar para cotizar corte y grabado láser en MDF',
      'Cómo solicitar una cotización de corte o grabado láser en MDF: diferencias, medidas, cantidad, archivo y uso de la pieza. Guanaprints, Santa Ana.',
@@ -51,7 +51,7 @@ GUIDES = [
 <h2>Archivo o referencia</h2><p>Puedes comenzar con una foto, un boceto o un archivo del diseño. Si ya tienes un archivo de trabajo, indica su formato. El equipo revisará si sirve para producir o si necesita preparación; enviar una imagen no confirma por sí solo que pueda cortarse tal como está.</p>
 <h2>Qué influye en la cotización</h2><p>El material, las dimensiones, la cantidad, los detalles del diseño y la preparación necesaria influyen en el precio. Confirma material y acabado con el equipo; no todos los proyectos requieren el mismo proceso.</p>
 <h2>Mensaje para solicitar tu cotización</h2><p>Describe qué quieres hacer y adjunta la referencia. Incluye: ancho, alto, cantidad, uso, municipio y fecha requerida. Si necesitas conservar una sola pieza, acláralo desde el inicio.</p>
-<p>Para solicitar una cotización de corte y grabado láser en MDF, utiliza el <a href="/contacto/">contacto de Guanaprints</a> y consulta <a href="/pedidos-y-envios/">cómo coordinamos el envío gratis a todo El Salvador</a>.</p>''',
+<p>Para solicitar una cotización de corte y grabado láser en MDF, utiliza el <a href="/contacto/">contacto de Guanaprints</a> y consulta <a href="/pedidos-y-envios/">cómo coordinamos el envío de $2.50 a todo El Salvador</a>.</p>''',
      'relojes/para-tu-bar/imagenes/ptb-004.webp', 'Pieza de MDF del catálogo Guanaprints'),
 ]
 
@@ -123,7 +123,7 @@ def improve():
         if product:
             product['@id'] = url + '#producto'
             product['mainEntityOfPage'] = {'@id': url + '#pagina'}
-            # Envío gratis y tiempo de entrega se explican en la página informativa,
+            # Envío de $2.50 y tiempo de entrega se explican en la página informativa,
             # no en datos de compra online de Merchant Listings.
             product['offers'].pop('shippingDetails', None)
             product['offers'].pop('availability', None)

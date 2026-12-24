@@ -1,0 +1,152 @@
+{
+  "version": "2026-12-24",
+  "estado": "borrador_no_publicar",
+  "nota": "Tarifa nacional de envío de $2.50 confirmada por el propietario el 24 de diciembre de 2026. Es adicional al precio de todos los productos. Se conservan los precios y plazos; las escalas no confirmadas siguen sujetas a aprobación.",
+  "categorias": {
+    "relojes": {
+      "precio_unitario": 20,
+      "moneda": "USD",
+      "tipo_precio": "base",
+      "diametro_cm": 29,
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
+      },
+      "plazo": {
+        "dias_habiles": 6,
+        "desde": "aprobacion_arte",
+        "incluye_entrega": true,
+        "cantidad_multiple": "pendiente_confirmacion"
+      },
+      "escala": {
+        "estado": "propuesta_no_aprobada",
+        "rangos": [
+          {
+            "min": 1,
+            "max": 2,
+            "precio": 20
+          },
+          {
+            "min": 3,
+            "max": 5,
+            "precio": 18
+          },
+          {
+            "min": 6,
+            "max": 9,
+            "precio": 16
+          },
+          {
+            "min": 10,
+            "max": null,
+            "precio": 15
+          }
+        ]
+      },
+      "fuentes": [
+        "relojes/index.html",
+        "relojes-con-foto/index.html",
+        "pedidos-y-envios/index.html"
+      ]
+    },
+    "invitaciones": {
+      "precio_unitario": 1.5,
+      "moneda": "USD",
+      "tipo_precio": "por_pieza_observado",
+      "estado": "pendiente_confirmacion",
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
+      },
+      "plazo": {
+        "bodas": 8,
+        "desde": "aprobacion_arte",
+        "otros": null,
+        "estado": "pendiente_confirmacion"
+      }
+    },
+    "esferas": {
+      "precio_unitario": 3,
+      "moneda": "USD",
+      "tipo_precio": "por_pieza_observado",
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
+      },
+      "plazo": null,
+      "fuente": "navidad/esferas/modelos/copos-con-nombre/index.html"
+    },
+    "renos": {
+      "precio_unitario": 3,
+      "moneda": "USD",
+      "tipo_precio": "por_pieza_observado",
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
+      },
+      "plazo": null,
+      "fuente": "navidad/renos-personalizados/index.html"
+    },
+    "bar-y-restaurante": {
+      "precio_unitario": null,
+      "tipo_precio": "cotizar",
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
+      },
+      "plazo": null
+    },
+    "articulos-religiosos": {
+      "precio_unitario": null,
+      "tipo_precio": "por_modelo_y_medida",
+      "envio": {
+        "tipo": "costo_adicional",
+        "estado": "autorizado_no_publicado",
+        "tarifa": 2.5,
+        "confirmacion": "WhatsApp",
+        "moneda": "USD"
+      },
+      "plazo": null,
+      "ejemplo_observado": {
+        "modelo": "G3D",
+        "precios": [
+          8,
+          14,
+          20
+        ],
+        "moneda": "USD"
+      },
+      "fuente": "religiosos/modelos/virgen-de-guadalupe-g3d/index.html"
+    }
+  },
+  "atencion_posventa": {
+    "estado": "autorizada_para_revision_no_publicada",
+    "alcance": "productos dañados al recibirlos o con defecto de fabricación",
+    "procedimiento": "Revisar cada caso y acordar la solución con el cliente",
+    "canal": "WhatsApp"
+  },
+  "envio_general": {
+    "tipo": "costo_adicional",
+    "alcance": "todos_los_productos",
+    "cobertura": "El Salvador",
+    "tarifa": 2.5,
+    "confirmacion": "WhatsApp",
+    "estado": "autorizado_no_publicado",
+    "moneda": "USD"
+  }
+}

@@ -39,7 +39,7 @@
 ## Exclusiones y rutas retiradas (2 de noviembre de 2026)
 
 - BOD-144 es una invitación infantil excluida expresamente del catálogo de bodas y del buscador. Mantenerla fuera de ambos y fuera de la indexación pública; conservar el archivo histórico sin mostrarlo como oferta actual.
-- El buscador público tiene 403 diseños (240 relojes + 163 invitaciones en 6 ocasiones). No reintroducir BOD-144 al regenerar.
+- El buscador de revisión incluye 649 diseños (240 relojes + 163 invitaciones + 47 religiosos + 161 bar y restaurante + 37 esferas + 1 reno). No reintroducir BOD-144 al regenerar.
 - La categoría /corte-laser/ fue retirada. Enlazar a /guias/cotizar-corte-grabado-laser-mdf/ en navegación y conocimiento; conservar redirección 301.
 - Jamás eliminar con JavaScript el enlace flotante de WhatsApp. Los cambios de código en GitHub no prueban que Cloudflare los haya desplegado.
 
@@ -48,7 +48,7 @@
 - Los modelos INV15-69 (primera comunión), INV15-70 (boda) e INV15-175 (baby shower) **deben figurar en el buscador y en la categoría correcta**, nunca como quince años.
 - Los 17 modelos reclasificados permanecen activos con nuevas fichas canónicas y fotos originales; sus URL históricas redirigen por HTML y se excluyen del sitemap.
 - Solo se excluyen del inventario activo BOD-144 y los cuatro duplicados BOD-192, BOD-300, INV15-193, INV15-55.
-- Mantener los 403 productos activos y comprobar cantidades en las seis categorías; nunca restaurar categorías erróneas al regenerar.
+- Mantener los 649 productos activos y comprobar las categorías; nunca restaurar categorías erróneas al regenerar.
 - Los cambios en GitHub no acreditan por sí mismos que Cloudflare Pages los esté sirviendo públicamente.
 
 
@@ -68,8 +68,8 @@
 
 - Conservar `width` y `height` en todas las fotografías de las cinco páginas de celebraciones y las 17 fichas reclasificadas, manteniendo su proporción y sin recortar los productos.
 - La primera imagen visible de una categoría debe usar `loading="eager"` y `fetchpriority="high"`; las demás, `loading="lazy"`. Las fotos principales de las 17 fichas reclasificadas deben tener prioridad alta.
-- No añadir `loading="eager"` a todas las 403 fotografías del buscador.
-- Mantener el índice normalizado de búsqueda en memoria, sin volver a procesar los textos de los 403 productos por cada tecla.
+- No añadir `loading="eager"` a todas las 649 fotografías del buscador.
+- Mantener el índice normalizado de búsqueda en memoria, sin volver a procesar los textos de los 649 productos por cada tecla.
 - Conservar la regla `Cache-Control: no-cache, must-revalidate` para `/assets/catalogo-buscar.js` mientras su URL con versión no se actualice al modificar el script.
 - `scripts/verificar_clasificacion.py` protege la asignación de categorías, el inventario y los atributos de carga de imágenes de estas 22 páginas.
 - Las mejoras técnicas no acreditan por sí mismas un resultado específico de Lighthouse, Core Web Vitals o una publicación en Cloudflare.
@@ -89,3 +89,6 @@
 - El favicon raíz funciona también para las fichas que no declaran un icono propio.
 - El generador `scripts/actualizar_catalogo.py` debe conservar las etiquetas al crear nuevas fichas.
 - No eliminar `www` de los DNS: su tráfico se redirige a la raíz mediante Cloudflare.
+
+## Condición comercial autorizada — 24 de diciembre de 2026
+- Todos los productos se venden más envío nacional de $2.50. No incluirlo en el precio base ni prometer envío gratis. Confirmar los detalles de entrega por WhatsApp; conservar precios base, plazos y SKU.
