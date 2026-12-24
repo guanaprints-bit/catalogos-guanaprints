@@ -36,12 +36,16 @@
    items=await response.json();
    if(!Array.isArray(items)||!items.length)throw new Error('Índice vacío');
  } catch(error) {feedback.textContent='No se pudo cargar la búsqueda completa. Puedes consultar los catálogos por categoría.';return;}
+ const skuCounts=new Map();
+ for(const item of items){if(item.sku)skuCounts.set(item.sku,(skuCounts.get(item.sku)||0)+1);}
+ const categoryLabels=new Map([...(select?.options||[])].map(option=>[option.value,option.textContent.trim()]));
  function card(r){
    const element=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;};
    const a=element('article','card');a.id=r.id;a.dataset.category=r.category;a.dataset.search=r.search;
    const link=element('a','product-link');link.href=r.url;
    const img=element('img');img.src=r.image;img.alt=r.alt;img.width=r.w;img.height=r.h;img.loading='lazy';img.decoding='async';
-   const title=element('div','card-content');if(r.sku)title.append(element('span','code',r.sku));title.append(element('h2','',r.name));link.append(img,title);
+   const title=element('div','card-content');if(r.sku)title.append(element('span','code',r.sku));title.append(element('h2','',r.name));
+   if(r.sku&&skuCounts.get(r.sku)>1)title.append(element('p','summary-copy',categoryLabels.get(r.category)||r.category));link.append(img,title);
    const content=element('div','card-content');if(r.desc)content.append(element('p','summary-copy',r.desc));
    const detail=element('a','secondary','Ver diseño');detail.href=r.url;
    const wa=element('a','button','Cotizar por WhatsApp');wa.href='https://wa.me/50372892625?text='+encodeURIComponent('Hola Guanaprints, quiero consultar '+r.name+(r.sku?' ('+r.sku+')':'')+'. Diseño: https://guanaprints.com'+r.url);wa.target='_blank';wa.rel='noopener noreferrer';content.append(detail,wa);a.append(link,content);return a;
